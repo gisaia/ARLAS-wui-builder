@@ -115,6 +115,7 @@ set_default_env_variable ARLAS_BUILDER_APP_PATH ""
 set_default_env_variable ARLAS_BUILDER_BASE_HREF ""
 set_default_env_variable ARLAS_TAB_NAME "ARLAS-wui-builder"
 set_default_env_variable ARLAS_TERRAIN "{}"
+set_default_env_variable NGINX_WORKER_PROCESSES "auto"
 
 # All variables that need to be substituted in settings.yaml
 SETTINGS_VARS="ARLAS_BASEMAPS
@@ -185,4 +186,4 @@ DEFAULT_SUBST=$(printf '$%s ' $DEFAULT_VARS)
 envsubst "$DEFAULT_SUBST" < /usr/share/nginx/html/default.json > /usr/share/nginx/html/default.json.tmp
 cat /usr/share/nginx/html/default.json.tmp > /usr/share/nginx/html/default.json
 
-nginx -g "daemon off;"
+nginx -g "worker_processes ${NGINX_WORKER_PROCESSES}; daemon off;"
